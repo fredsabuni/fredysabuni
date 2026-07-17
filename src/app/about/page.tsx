@@ -42,17 +42,15 @@ export default function AboutPage() {
                   "radial-gradient(circle at 50% 40%, var(--accent) 0%, transparent 68%)",
               }}
             />
-            <div className="relative overflow-hidden rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-elevated)]">
-              <Image
-                src="/images/fredysabuni.png"
-                alt="Illustrated portrait of Fredy Sabuni — coffee in hand, laptop and messenger bag, surrounded by code and idea speech bubbles"
-                width={1536}
-                height={1024}
-                priority
-                sizes="(max-width: 768px) 100vw, 45vw"
-                className="h-auto w-full"
-              />
-            </div>
+            <Image
+              src="/images/fredysabuni.png"
+              alt="Illustrated portrait of Fredy Sabuni — coffee in hand, laptop and messenger bag, surrounded by code and idea speech bubbles"
+              width={1536}
+              height={1024}
+              priority
+              sizes="(max-width: 768px) 100vw, 45vw"
+              className="relative h-auto w-full"
+            />
           </Reveal>
         </Container>
       </header>
