@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { about } from "@/lib/content";
-import { Container, PageHeader } from "@/components/ui";
-import { Reveal } from "@/components/motion";
+import { Container, Kicker } from "@/components/ui";
+import { MaskText, Reveal } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,11 +12,50 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHeader
-        kicker="About"
-        titleLines={["From Arusha to Shanxi", "and back."]}
-        lede="A builder's journey across three industries and two continents — told the way it happened."
-      />
+      <header className="border-b border-[var(--border)] py-16 md:py-24">
+        <Container className="grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr] md:gap-16">
+          {/* left — the intro */}
+          <div>
+            <Reveal y={14}>
+              <Kicker>About</Kicker>
+            </Reveal>
+            <MaskText
+              as="h1"
+              className="display display-xl mt-6 max-w-[16ch] text-[var(--text)]"
+              lines={["From Arusha to Shanxi", "and back."]}
+              delay={0.05}
+            />
+            <Reveal delay={0.25} className="mt-8 max-w-[52ch] text-[17px] leading-relaxed text-[var(--text-body)]">
+              A builder&apos;s journey across three industries and two continents —
+              told the way it happened.
+            </Reveal>
+          </div>
+
+          {/* right — the portrait */}
+          <Reveal delay={0.15} className="relative">
+            {/* accent glow bleeding out from behind the frame */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -inset-6 opacity-40 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 40%, var(--accent) 0%, transparent 68%)",
+              }}
+            />
+            <div className="relative overflow-hidden rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-elevated)]">
+              <Image
+                src="/images/fredysabuni.png"
+                alt="Illustrated portrait of Fredy Sabuni — coffee in hand, laptop and messenger bag, surrounded by code and idea speech bubbles"
+                width={1536}
+                height={1024}
+                priority
+                sizes="(max-width: 768px) 100vw, 45vw"
+                className="h-auto w-full"
+              />
+            </div>
+          </Reveal>
+        </Container>
+      </header>
 
       <section className="py-16 md:py-24">
         <Container className="grid gap-12 md:grid-cols-[220px_1fr] md:gap-16">
