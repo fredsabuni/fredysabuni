@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fredy Sabuni — Personal Website
 
-## Getting Started
+Editorial-brutalist portfolio for Fredy Sabuni, technology consultant and product
+leader. Built with Next.js 15 (App Router), TypeScript, Tailwind v4, Motion, and Lenis.
 
-First, run the development server:
+## Design direction
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Navy primary, terracotta accent.** The reference design used a warm-black
+  ramp; here it is remapped onto a navy ramp (`#0a1020` base) while keeping the
+  warm off-white text — the temperature tension makes the accent (`#d98a5f`) read
+  hot. Palette is contrast-checked for WCAG AA in both themes.
+- **Type:** Archivo 900 for uppercase display, IBM Plex Sans for body, IBM Plex
+  Mono for labels and nav.
+- **Motion is the story.** Signature expo-out curve `cubic-bezier(.22,1,.36,1)`
+  throughout: Lenis smooth scroll, masked headline reveals, scroll-triggered
+  fades and staggers, a scroll-driven timeline spine, animated stat counters,
+  magnetic CTAs, and route transitions. All gated by `prefers-reduced-motion`,
+  with a `<noscript>` fallback that forces content visible.
+
+## Structure
+
+```
+src/
+  app/                 route per page (/, about, what-i-do, experience, projects, contact)
+  lib/content.ts       single source of truth for all copy — edit here
+  components/
+    motion.tsx         Reveal, Stagger, MaskText, Counter, Magnetic, Parallax
+    ui.tsx             Container, PageHeader, Kicker, Tag, StatusDot
+    nav / footer / smooth-scroll / page-transition / theme-toggle
+    home/ experience/ contact/   page-specific sections
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To change any text, edit `src/lib/content.ts` — every page reads from it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Develop
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # http://localhost:3000
+npm run build    # production build (all routes static)
+npm start        # serve the build
+```
 
-## Learn More
+## Notes / TODO
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The contact form has **no backend yet** — it composes a `mailto:` on submit.
+  Swap `handleSubmit` in `components/contact/form.tsx` for a POST to an API route
+  when a mail service is wired.
+- A few CV items were left as reasonable defaults (e.g. CityBuild role → "Founding
+  Team"). Confirm and adjust in `content.ts`.
+- Placeholder favicon/OG image; add real assets under `src/app/` and `public/`.
